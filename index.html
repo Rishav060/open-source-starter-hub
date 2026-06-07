@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Open Source Starter Hub — Your Gateway to Open Source</title>
+<meta name="description" content="The beginner's gateway to open source. Discover projects, learn Git, read real contributor stories, and make your first PR with confidence."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #21262d;
+    --bg4: #30363d;
+
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+
+    --text: #f0f6fc;
+    --text2: #8b949e;
+    --text3: #6e7681;
+
+    --accent: #238636;
+    --accent2: #3fb950;
+
+    --green: #2ea043;
+    --green2: #56d364;
+
+    --orange: #f59e0b;
+    --purple: #2ea043;
+    --pink: #56d364;
+    --red: #ef4444;
+
+    --font-display: 'Instrument Serif', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+
+    --radius: 12px;
+    --radius-lg: 18px;
+}
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 60px;
+    background: rgba(10, 14, 23, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo-icon {
+    width: 28px;
+    height: 28px;
+    background: linear-gradient(135deg, #238636, #56d364);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    background: none;
+  }
+
+  .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.05); }
+  .nav-link.active {background: rgba(35,134,54,0.12); }
+
+  .nav-cta {
+    padding: 7px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+    margin-left: 8px;
+  }
+  .nav-cta:hover { background: var(--accent2); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .hamburger span { display: block; width: 20px; height: 1.5px; background: var(--text); transition: all 0.2s; }
+
+  /* ===== PAGES ===== */
+  .page { display: none; padding-top: 60px; min-height: 100vh; position: relative; z-index: 1; }
+  .page.active { display: block; }
+
+  /* ===== HOME PAGE ===== */
+  .hero {
+    position: relative;
+    padding: 80px 2rem 100px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(35,134,54,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: rgba(35,134,54,0.10);
+    border: 1px solid rgba(35,134,54,0.25);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green2);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, #3fb950, #56d364);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text2);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+  }
+
+  .btn-primary {
+    padding: 12px 28px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  
+  .btn-primary:hover {
+    background: #2ea043;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(35,134,54,0.35);
+}
+
+  .btn-secondary {
+    padding: 12px 28px;
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-body);
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.2); }
+
+  /* STATS */
+  .stats-strip {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: wrap;
+    max-width: 680px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--bg2);
+  }
+
+  .stat-item {
+    flex: 1;
+    min-width: 140px;
+    padding: 24px 20px;
+    text-align: center;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 400;
+    color: var(--text);
+    display: block;
+  }
+  .stat-label { font-size: 12px; color: var(--text3); margin-top: 2px; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* PROBLEM SECTION */
+  .section {
+    padding: 70px 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .section-sub {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 500px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .pain-card {
+    background: var(--bg2);
+    padding: 28px 24px;
+  }
+
+  .pain-icon { font-size: 24px; margin-bottom: 12px; }
+  .pain-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .pain-card p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* JOURNEY PATH */
+  .journey-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .journey-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .journey-card:hover { border-color: var(--accent); background: var(--bg3); transform: translateY(-2px); }
+
+  .journey-step {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+  }
+
+  .journey-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.06);
+    position: absolute;
+    top: 14px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .journey-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .journey-card p { font-size: 13px; color: var(--text2); line-height: 1.55; }
+
+  .journey-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-weight: 500;
+  }
+
+  /* FEATURED REPOS STRIP */
+  .featured-repos {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+
+  .featured-repo-card {
+    flex: 0 0 280px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    transition: border-color 0.2s;
+    cursor: pointer;
+  }
+  .featured-repo-card:hover { border-color: var(--border2); }
+
+  .repo-lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .lang-js { background: #f1e05a; }
+  .lang-python { background: #3572A5; }
+  .lang-java { background: #b07219; }
+  .lang-go { background: #00ADD8; }
+  .lang-ts { background: #2b7489; }
+  .lang-rust { background: #dea584; }
+
+  /* TESTIMONIAL */
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .testimonial-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+
+  .testimonial-card blockquote {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .testimonial-author { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+  .av-blue { background: rgba(35,134,54,0.25); color: var(--accent2); }
+  .av-green { background: rgba(16,185,129,0.2); color: var(--green2); }
+  .av-purple { background: rgba(139,92,246,0.2); color: #a78bfa; }
+  .av-orange { background: rgba(245,158,11,0.2); color: #fbbf24; }
+
+  .testimonial-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .testimonial-meta { font-size: 12px; color: var(--text3); }
+
+  /* CTA BANNER */
+  .cta-banner {
+    margin: 40px 2rem 80px;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+    background: linear-gradient(
+      135deg,
+      rgba(35,134,54,0.12),
+      rgba(63,185,80,0.12)
+      );
+    border: 1px solid rgba(35,134,54,0.25);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    text-align: center;
+  }
+
+  .cta-banner h2 {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 4vw, 38px);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+
+  .cta-banner p { color: var(--text2); margin-bottom: 28px; font-size: 16px; }
+
+  /* ===== PROJECTS PAGE ===== */
+  .page-header {
+    padding: 48px 2rem 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+  .search-bar:focus-within { border-color: var(--accent); }
+  .search-bar input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 14px;
+    font-family: var(--font-body);
+  }
+  .search-bar input::placeholder { color: var(--text3); }
+  .search-icon { color: var(--text3); font-size: 16px; }
+
+  .filter-strip {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    padding: 0 2rem;
+    max-width: 1100px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: var(--font-body);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .filter-btn:hover { border-color: var(--border2); color: var(--text); }
+  .filter-btn.active { background: rgba(59,130,246,0.12); border-color: rgba(59,130,246,0.35); color: var(--accent2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    padding: 0 2rem 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    transition: all 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card:hover { border-color: var(--border2); background: var(--bg3); transform: translateY(-2px); }
+
+  .project-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .project-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .project-org { font-size: 12px; color: var(--text3); font-family: var(--font-mono); }
+
+  .project-desc { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 14px; }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--text3);
+    flex-wrap: wrap;
+  }
+
+  .meta-item { display: flex; align-items: center; gap: 4px; }
+
+  .difficulty-badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .diff-beginner { background: rgba(16,185,129,0.12); color: var(--green2); border: 1px solid rgba(16,185,129,0.2); }
+  .diff-intermediate { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.2); }
+
+  .good-first-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    background: rgba(59,130,246,0.1);
+    color: var(--accent2);
+    border: 1px solid rgba(35,134,54,0.25);
+  }
+
+  .project-topics {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .topic-tag {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    background: var(--bg3);
+    color: var(--text3);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+  }
+
+  .no-results {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text3);
+  }
+  .no-results h3 { font-size: 18px; margin-bottom: 8px; color: var(--text2); }
+
+  /* ===== LEARN PAGE ===== */
+  .learn-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    min-height: calc(100vh - 60px);
+  }
+
+  .learn-sidebar {
+    border-right: 1px solid var(--border);
+    padding: 32px 16px;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+
+  .sidebar-section { margin-bottom: 24px; }
+  .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 0 8px;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    font-family: var(--font-body);
+  }
+  .sidebar-link:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+  .sidebar-link.active { background: rgba(59,130,246,0.1); color: var(--accent2); }
+  .sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.5; flex-shrink: 0; }
+
+  .learn-content {
+    padding: 40px 48px 80px;
+    max-width: 720px;
+  }
+
+  .learn-module { display: none; }
+  .learn-module.active { display: block; }
+
+  .learn-module h2 {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .module-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .tag-basics { background: rgba(16,185,129,0.1); color: var(--green2); }
+  .tag-git { background: rgba(245,158,11,0.1); color: #fbbf24; }
+  .tag-github { background: rgba(59,130,246,0.1); color: var(--accent2); }
+  .tag-workflow { background: rgba(139,92,246,0.1); color: #a78bfa; }
+  .tag-faq { background: rgba(236,72,153,0.1); color: #f9a8d4; }
+
+  .learn-module p { color: var(--text2); margin-bottom: 16px; line-height: 1.75; font-size: 15px; }
+  .learn-module h3 { font-size: 18px; font-weight: 600; margin: 28px 0 10px; color: var(--text); }
+
+  .callout {
+    background: var(--bg3);
+    border-left: 3px solid var(--accent);
+    padding: 16px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.65;
+  }
+  .callout.green { border-color: var(--green); }
+  .callout.orange { border-color: var(--orange); }
+  .callout.purple { border-color: var(--purple); }
+
+  .code-block {
+    background: #0d1117;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #c9d1d9;
+    line-height: 1.7;
+    margin: 16px 0;
+    overflow-x: auto;
+    position: relative;
+  }
+
+  .code-block .cmd { color: #58a6ff; }
+  .code-block .comment { color: #6e7681; }
+  .code-block .string { color: #a5d6ff; }
+  .code-block .copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-family: var(--font-body);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .code-block .copy-btn:hover { color: var(--text2); border-color: var(--border2); }
+
+  .steps-list { list-style: none; margin: 16px 0; }
+  .steps-list li {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: var(--accent2);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: var(--font-mono);
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+  }
+  .faq-q {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .faq-q::after { content: '+'; color: var(--text3); font-size: 18px; flex-shrink: 0; }
+  .faq-item.open .faq-q::after { content: '−'; }
+  .faq-a { display: none; font-size: 14px; color: var(--text2); margin-top: 10px; line-height: 1.7; }
+  .faq-item.open .faq-a { display: block; }
+
+  .concept-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:12px; margin: 16px 0; }
+  .concept-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .concept-card-icon { font-size: 20px; margin-bottom: 8px; }
+  .concept-card h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .concept-card p { font-size: 12px; color: var(--text2); line-height: 1.55; }
+
+  .progress-track {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 28px 0;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .track-step {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+  }
+
+  .track-node {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 2px solid var(--border2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text3);
+    font-family: var(--font-mono);
+    position: relative;
+  }
+  .track-node.done { background: rgba(16,185,129,0.15); border-color: var(--green); color: var(--green2); }
+  .track-node.current { background: rgba(59,130,246,0.15); border-color: var(--accent); color: var(--accent2); }
+
+  .track-line { width: 32px; height: 2px; background: var(--border); flex-shrink: 0; }
+  .track-label {
+    position: absolute;
+    top: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    color: var(--text3);
+    white-space: nowrap;
+  }
+
+  .module-nav {
+    display: flex;
+    gap: 12px;
+    margin-top: 36px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ===== STORIES PAGE ===== */
+  .stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 20px;
+    padding: 0 2rem 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .story-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .story-card.blue::before { background: linear-gradient(90deg, var(--accent), var(--purple)); }
+  .story-card.green::before { background: linear-gradient(90deg, var(--green), var(--accent)); }
+  .story-card.orange::before { background: linear-gradient(90deg, var(--orange), var(--pink)); }
+  .story-card.purple::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+  .story-card.pink::before { background: linear-gradient(90deg, var(--pink), var(--orange)); }
+
+  .story-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+
+  .story-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .story-author-info { display: flex; align-items: center; gap: 10px; }
+  .story-author-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .story-author-meta { font-size: 11px; color: var(--text3); }
+
+  .story-tag {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    background: var(--bg3);
+    color: var(--text3);
+    border: 1px solid var(--border);
+  }
+
+  .story-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .story-excerpt { font-size: 13px; color: var(--text2); line-height: 1.65; margin-bottom: 16px; }
+
+  .story-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text3);
+  }
+
+  .story-read-more {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  /* STORY MODAL */
+  .story-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    overflow-y: auto;
+    padding: 40px 16px;
+  }
+  .story-modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+
+  .story-modal {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-lg);
+    max-width: 680px;
+    width: 100%;
+    padding: 40px;
+    position: relative;
+    animation: slideUp 0.3s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+  .modal-close:hover { background: var(--bg4); color: var(--text); }
+
+  .modal-title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .modal-body { font-size: 15px; color: var(--text2); line-height: 1.8; }
+  .modal-body p { margin-bottom: 16px; }
+  .modal-body strong { color: var(--text); font-weight: 600; }
+  .modal-body em { font-style: italic; color: var(--text); font-family: var(--font-display); font-size: 17px; }
+
+  /* ===== ROADMAP PAGE ===== */
+  .roadmap-container {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 2rem 80px;
+  }
+
+  .roadmap-phase {
+    position: relative;
+    margin-bottom: 12px;
+  }
+
+  .roadmap-phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .roadmap-phase-header:hover { border-color: var(--border2); }
+  .roadmap-phase.open .roadmap-phase-header { border-color: var(--accent); background: var(--bg3); border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+  .phase-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .phase-icon-1 { background: rgba(16,185,129,0.1); }
+  .phase-icon-2 { background: rgba(59,130,246,0.1); }
+  .phase-icon-3 { background: rgba(139,92,246,0.1); }
+  .phase-icon-4 { background: rgba(245,158,11,0.1); }
+  .phase-icon-5 { background: rgba(236,72,153,0.1); }
+
+  .phase-title { font-size: 15px; font-weight: 600; color: var(--text); }
+  .phase-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .phase-toggle { margin-left: auto; color: var(--text3); font-size: 18px; transition: transform 0.2s; }
+  .roadmap-phase.open .phase-toggle { transform: rotate(45deg); }
+
+  .roadmap-phase-body {
+    display: none;
+    background: var(--bg2);
+    border: 1px solid var(--accent);
+    border-top: none;
+    border-bottom-left-radius: var(--radius);
+    border-bottom-right-radius: var(--radius);
+    padding: 20px 22px 22px;
+  }
+  .roadmap-phase.open .roadmap-phase-body { display: block; }
+
+  .phase-tasks { list-style: none; }
+  .phase-task {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: color 0.1s;
+  }
+  .phase-task:last-child { border-bottom: none; }
+  .phase-task:hover { color: var(--text); }
+  .task-check {
+    width: 18px; height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border2);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: var(--green2);
+    transition: all 0.15s;
+  }
+  .phase-task.done .task-check { background: rgba(16,185,129,0.15); border-color: var(--green); }
+  .phase-task.done span { text-decoration: line-through; color: var(--text3); }
+
+  .phase-resources {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .phase-resources h4 { font-size: 12px; font-weight: 600; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+  .resource-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--accent2);
+    margin-right: 12px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .resource-link:hover { color: var(--accent); text-decoration: underline; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 2rem;
+    text-align: center;
+    color: var(--text3);
+    font-size: 13px;
+  }
+
+  footer a { color: var(--accent2); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ===== MOBILE NAV ===== */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 60px; left: 0; right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    z-index: 99;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav-link {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text2);
+    cursor: pointer;
+    background: none;
+    border: none;
+    text-align: left;
+    font-family: var(--font-body);
+    transition: all 0.15s;
+  }
+  .mobile-nav-link:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+  .mobile-nav-link.active { color: var(--accent2); background: rgba(59,130,246,0.1); }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-in {
+    animation: fadeIn 0.4s ease forwards;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .learn-layout { grid-template-columns: 1fr; }
+    .learn-sidebar { display: none; }
+    .learn-content { padding: 24px 16px 60px; }
+    .hero { padding: 48px 16px 64px; }
+    .section { padding: 40px 16px; }
+    .stories-grid { grid-template-columns: 1fr; padding: 0 16px 48px; }
+    .projects-grid { grid-template-columns: 1fr; padding: 0 16px 48px; }
+    .filter-strip { padding: 0 16px; }
+    .roadmap-container { padding: 24px 16px 60px; }
+    .cta-banner { padding: 32px 20px; margin: 20px 16px 60px; }
+    .stats-strip { flex-direction: column; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat-item:last-child { border-bottom: none; }
+    .story-modal { padding: 28px 20px; }
+  }
+
+  /* ===== TOOLTIP ===== */
+  [data-tooltip] { position: relative; }
+  [data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 10px;
+    background: var(--bg4);
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    color: var(--text);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s;
+    margin-bottom: 6px;
+    z-index: 10;
+  }
+  [data-tooltip]:hover::after { opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="nav-logo-icon">🌱</div>
+    OS Starter Hub
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('projects')">Projects</button>
+    <button class="nav-link" onclick="showPage('learn')">Learn</button>
+    <button class="nav-link" onclick="showPage('stories')">Stories</button>
+    <button class="nav-link" onclick="showPage('roadmap')">Roadmap</button>
+    <button class="nav-cta" onclick="showPage('projects')">Find Projects →</button>
+  </div>
+  <div class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-link active" onclick="showPage('home');toggleMobileNav()">Home</button>
+  <button class="mobile-nav-link" onclick="showPage('projects');toggleMobileNav()">Projects</button>
+  <button class="mobile-nav-link" onclick="showPage('learn');toggleMobileNav()">Learn</button>
+  <button class="mobile-nav-link" onclick="showPage('stories');toggleMobileNav()">Stories</button>
+  <button class="mobile-nav-link" onclick="showPage('roadmap');toggleMobileNav()">Roadmap</button>
+</div>
+
+<!-- ======================== HOME PAGE ======================== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Built for first-time contributors
+    </div>
+    <h1>Your first open source<br/><em>contribution starts here</em></h1>
+    <p class="hero-sub">Stop staring at a blank GitHub page. We help beginners find projects, learn the workflow, and make their first pull request — with confidence.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('projects')">🔍 Find a Project</button>
+      <button class="btn-secondary" onclick="showPage('learn')">Learn the Basics →</button>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-item">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Curated Projects</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Learning Modules</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Real Stories</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Beginner Focused</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM SECTION -->
+  <div class="section">
+    <span class="section-tag">The Problem</span>
+    <h2 class="section-title">Why beginners don't contribute</h2>
+    <p class="section-sub">We surveyed 200+ students. Here's what holds them back.</p>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">😵</div>
+        <h3>"I don't know where to start"</h3>
+        <p>GitHub has 420M+ repositories. Without guidance, it's overwhelming. Most beginners quit before finding a single project.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">🔐</div>
+        <h3>"Open source is for experts"</h3>
+        <p>Impostor syndrome is real. Beginners assume every contributor is a senior engineer. They're not — and we prove it.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😕</div>
+        <h3>"I don't understand Git"</h3>
+        <p>Fork? Clone? Upstream remote? Branch? The jargon is a wall that stops most beginners before they write a single line.</p>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📭</div>
+        <h3>"My PR was ignored"</h3>
+        <p>Without knowing contribution etiquette, beginners make PRs that get closed. Once is enough to never try again.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLUTION -->
+  <div class="section" style="padding-top:0">
+    <span class="section-tag">The Solution</span>
+    <h2 class="section-title">Your beginner's journey, step by step</h2>
+    <p class="section-sub">We take you from zero knowledge to merged pull request.</p>
+    <div class="journey-grid">
+      <div class="journey-card" onclick="showPage('learn')">
+        <div class="journey-step">Step 01</div>
+        <div class="journey-num">1</div>
+        <h3>Learn the Basics</h3>
+        <p>What is open source? Why contribute? How does Git work? Five clear modules, no jargon.</p>
+        <span class="journey-tag" style="background:rgba(16,185,129,0.1);color:var(--green2)">→ Learn Module</span>
+      </div>
+      <div class="journey-card" onclick="showPage('projects')">
+        <div class="journey-step">Step 02</div>
+        <div class="journey-num">2</div>
+        <h3>Find Your Project</h3>
+        <p>Filter 50+ curated repos by language, difficulty, and tags. Every project has "good first issues".</p>
+        <span class="journey-tag" style="background:rgba(59,130,246,0.1);color:var(--accent2)">→ Projects Page</span>
+      </div>
+      <div class="journey-card" onclick="showPage('roadmap')">
+        <div class="journey-step">Step 03</div>
+        <div class="journey-num">3</div>
+        <h3>Follow the Roadmap</h3>
+        <p>A checklist from setup to first merged PR. Track your progress as you complete each phase.</p>
+        <span class="journey-tag" style="background:rgba(139,92,246,0.1);color:#a78bfa">→ Contribution Roadmap</span>
+      </div>
+      <div class="journey-card" onclick="showPage('stories')">
+        <div class="journey-step">Step 04</div>
+        <div class="journey-num">4</div>
+        <h3>Read Real Stories</h3>
+        <p>8 realistic beginner journeys. See exactly how others went from confused to contributor.</p>
+        <span class="journey-tag" style="background:rgba(236,72,153,0.1);color:#f9a8d4">→ Stories Page</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURED PROJECTS STRIP -->
+  <div class="section" style="padding-top:0">
+    <span class="section-tag">Featured Projects</span>
+    <h2 class="section-title" style="margin-bottom:8px">Projects perfect for beginners</h2>
+    <p class="section-sub" style="margin-bottom:24px">Handpicked repos with active communities and good first issues.</p>
+    <div class="featured-repos">
+      <div class="featured-repo-card" onclick="showPage('projects')">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="repo-lang-dot lang-js"></span>
+          <span style="font-size:12px;color:var(--text3);font-family:var(--font-mono)">JavaScript</span>
+          <span class="difficulty-badge diff-beginner" style="margin-left:auto">Beginner</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px">freeCodeCamp</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:12px">Open-source codebase and curriculum. Learn to code for free. 40k+ issues labeled "first timers only".</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:var(--text3)">
+          <span>⭐ 394k</span>
+          <span>🍴 36k forks</span>
+        </div>
+      </div>
+      <div class="featured-repo-card" onclick="showPage('projects')">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="repo-lang-dot lang-python"></span>
+          <span style="font-size:12px;color:var(--text3);font-family:var(--font-mono)">Python</span>
+          <span class="difficulty-badge diff-beginner" style="margin-left:auto">Beginner</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px">public-apis</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:12px">A collective list of free APIs. Easy contributions: add new APIs, fix descriptions, remove dead links.</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:var(--text3)">
+          <span>⭐ 306k</span>
+          <span>🏷 good-first-issue: 12</span>
+        </div>
+      </div>
+      <div class="featured-repo-card" onclick="showPage('projects')">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="repo-lang-dot lang-ts"></span>
+          <span style="font-size:12px;color:var(--text3);font-family:var(--font-mono)">TypeScript</span>
+          <span class="difficulty-badge diff-beginner" style="margin-left:auto">Beginner</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px">30-seconds-of-code</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:12px">Short code snippets for all your development needs. Adding a snippet = a real, merged contribution.</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:var(--text3)">
+          <span>⭐ 120k</span>
+          <span>📝 Docs-friendly</span>
+        </div>
+      </div>
+      <div class="featured-repo-card" onclick="showPage('projects')">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="repo-lang-dot lang-python"></span>
+          <span style="font-size:12px;color:var(--text3);font-family:var(--font-mono)">Python</span>
+          <span class="difficulty-badge diff-beginner" style="margin-left:auto">Beginner</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px">scikit-learn</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:12px">Machine learning in Python. Excellent documentation and labelled "Easy" issues for beginners.</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:var(--text3)">
+          <span>⭐ 59k</span>
+          <span>🤝 Mentored PRs</span>
+        </div>
+      </div>
+      <div class="featured-repo-card" onclick="showPage('projects')">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span class="repo-lang-dot lang-java"></span>
+          <span style="font-size:12px;color:var(--text3);font-family:var(--font-mono)">Java</span>
+          <span class="difficulty-badge diff-beginner" style="margin-left:auto">Beginner</span>
+        </div>
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px">TheAlgorithms/Java</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.55;margin-bottom:12px">All algorithms implemented in Java. Implement an algorithm = your first meaningful contribution.</div>
+        <div style="display:flex;gap:8px;font-size:12px;color:var(--text3)">
+          <span>⭐ 58k</span>
+          <span>🏷 good-first-issue: 30+</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn-secondary" onclick="showPage('projects')" style="font-size:13px;padding:8px 20px">View All Projects →</button>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section" style="padding-top:0">
+    <span class="section-tag">Community Voices</span>
+    <h2 class="section-title">They were beginners too</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <blockquote>"I thought you needed 5 years of experience. My first PR was fixing a typo in docs. It got merged in 2 hours."</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar av-blue">PR</div>
+          <div>
+            <div class="testimonial-name">Priya Ramesh</div>
+            <div class="testimonial-meta">CS Sophomore · First PR: freeCodeCamp</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <blockquote>"The roadmap on this site walked me through every step. Fork, clone, branch, commit, push — it finally clicked."</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar av-green">AK</div>
+          <div>
+            <div class="testimonial-name">Arjun Kumar</div>
+            <div class="testimonial-meta">Self-taught Dev · First PR: public-apis</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <blockquote>"Reading stories from real beginners made me realize my confusion was normal. That alone gave me confidence to try."</blockquote>
+        <div class="testimonial-author">
+          <div class="avatar av-purple">SM</div>
+          <div>
+            <div class="testimonial-name">Sara Mwangi</div>
+            <div class="testimonial-meta">Bootcamp grad · First PR: scikit-learn docs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <h2>Ready to make your first contribution?</h2>
+    <p>It takes less than 15 minutes to go from zero to your first pull request.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn-primary" onclick="showPage('roadmap')">Follow the Roadmap →</button>
+      <button class="btn-secondary" onclick="showPage('learn')">Start Learning</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================== PROJECTS PAGE ======================== -->
+<div class="page" id="page-projects">
+  <div class="page-header">
+    <span class="section-tag">Discover</span>
+    <h1 class="section-title">Find your first project</h1>
+    <p class="section-sub" style="margin-bottom:24px">Handpicked repositories with beginner-friendly issues, active maintainers, and clear contribution guides.</p>
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="projectSearch" placeholder="Search by name, language, or topic..." oninput="filterProjects()"/>
+    </div>
+  </div>
+  <div class="filter-strip" id="filterStrip">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">All Projects</button>
+    <button class="filter-btn" data-filter="JavaScript" onclick="setFilter('JavaScript', this)">🟡 JavaScript</button>
+    <button class="filter-btn" data-filter="Python" onclick="setFilter('Python', this)">🔵 Python</button>
+    <button class="filter-btn" data-filter="Java" onclick="setFilter('Java', this)">☕ Java</button>
+    <button class="filter-btn" data-filter="TypeScript" onclick="setFilter('TypeScript', this)">🔷 TypeScript</button>
+    <button class="filter-btn" data-filter="Go" onclick="setFilter('Go', this)">🩵 Go</button>
+    <button class="filter-btn" data-filter="DevOps" onclick="setFilter('DevOps', this)">⚙️ DevOps</button>
+    <button class="filter-btn" data-filter="Docs" onclick="setFilter('Docs', this)">📝 Docs Only</button>
+  </div>
+  <div class="projects-grid" id="projectsGrid"></div>
+</div>
+
+<!-- ======================== LEARN PAGE ======================== -->
+<div class="page" id="page-learn">
+  <div class="learn-layout">
+    <div class="learn-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Getting Started</div>
+        <button class="sidebar-link active" onclick="showModule('os-basics')"><span class="sidebar-dot"></span>What is Open Source?</button>
+        <button class="sidebar-link" onclick="showModule('git-basics')"><span class="sidebar-dot"></span>Git Fundamentals</button>
+        <button class="sidebar-link" onclick="showModule('github-basics')"><span class="sidebar-dot"></span>GitHub Essentials</button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Contributing</div>
+        <button class="sidebar-link" onclick="showModule('contribution-flow')"><span class="sidebar-dot"></span>Fork → PR Workflow</button>
+        <button class="sidebar-link" onclick="showModule('faq')"><span class="sidebar-dot"></span>Beginner FAQs</button>
+      </div>
+    </div>
+
+    <div class="learn-content">
+
+      <!-- Module: OS Basics -->
+      <div class="learn-module active" id="module-os-basics">
+        <span class="module-tag tag-basics">Basics</span>
+        <h2>What is Open Source?</h2>
+        <p>Open source software is code that anyone can view, use, modify, and distribute. Unlike proprietary software, the source code is publicly available. This creates a global community of developers building on each other's work.</p>
+        <div class="callout green">
+          <strong>Real example:</strong> Linux (powers your Android phone), VS Code (your code editor), React (powers Facebook's frontend) — all open source. You've already used open source today.
+        </div>
+        <h3>Why contribute?</h3>
+        <div class="concept-cards">
+          <div class="concept-card">
+            <div class="concept-card-icon">💼</div>
+            <h4>Build your portfolio</h4>
+            <p>Every merged PR is public proof of your skills. Better than side projects.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-card-icon">🤝</div>
+            <h4>Work with real teams</h4>
+            <p>Code reviews from experienced engineers — for free.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-card-icon">🌍</div>
+            <h4>Impact real users</h4>
+            <p>Your code gets used by thousands. Day one.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-card-icon">📚</div>
+            <h4>Learn fast</h4>
+            <p>Reading production code teaches patterns no course does.</p>
+          </div>
+        </div>
+        <h3>What can beginners contribute?</h3>
+        <p>You don't need to write complex features. Here's what beginners actually contribute:</p>
+        <ul class="steps-list">
+          <li><span class="step-num">1</span><div><strong>Documentation</strong> — Fix typos, clarify confusing sections, add examples. Most projects desperately need this.</div></li>
+          <li><span class="step-num">2</span><div><strong>Bug reports</strong> — A detailed, reproducible bug report is a real contribution. Write one well and maintainers will thank you.</div></li>
+          <li><span class="step-num">3</span><div><strong>Good first issues</strong> — Most projects label issues specifically for beginners. Filter for <code style="background:var(--bg3);padding:1px 5px;border-radius:4px;font-size:12px">good-first-issue</code> on GitHub.</div></li>
+          <li><span class="step-num">4</span><div><strong>Tests</strong> — Adding test coverage to untested code is valuable and great for learning a codebase.</div></li>
+          <li><span class="step-num">5</span><div><strong>Translations</strong> — If you're bilingual, translating documentation is high-value and always needed.</div></li>
+        </ul>
+        <div class="module-nav">
+          <button class="btn-primary" onclick="showModule('git-basics')">Next: Git Fundamentals →</button>
+        </div>
+      </div>
+
+      <!-- Module: Git Basics -->
+      <div class="learn-module" id="module-git-basics">
+        <span class="module-tag tag-git">Git</span>
+        <h2>Git Fundamentals</h2>
+        <p>Git is a version control system. It tracks changes to files so you can collaborate, revert mistakes, and understand project history. Think of it as "track changes" for code, but infinitely more powerful.</p>
+        <div class="callout orange">
+          <strong>Common confusion:</strong> Git ≠ GitHub. Git is the tool. GitHub is a website that hosts Git repositories. You can use Git without GitHub.
+        </div>
+        <h3>Core Concepts</h3>
+        <div class="concept-cards">
+          <div class="concept-card">
+            <div class="concept-card-icon">📦</div>
+            <h4>Repository (repo)</h4>
+            <p>A folder tracked by Git. Contains all your files + their complete history.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-card-icon">🌿</div>
+            <h4>Branch</h4>
+            <p>A parallel version of the code. Work on a feature without touching the main code.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-card-icon">📸</div>
+            <h4>Commit</h4>
+            <p>A saved snapshot of changes. Like checkpoints you can always return to.</p>
+          </div>
+          <div class="concept-card">
+            <div class="concept-card-icon">🔀</div>
+            <h4>Merge</h4>
+            <p>Combining changes from one branch into another. The goal of every PR.</p>
+          </div>
+        </div>
+        <h3>Essential commands</h3>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+<span class="comment"># 1. Set up your identity (first time only)</span>
+<span class="cmd">git config</span> --global user.name <span class="string">"Your Name"</span>
+<span class="cmd">git config</span> --global user.email <span class="string">"you@email.com"</span>
+
+<span class="comment"># 2. Clone a repository to your computer</span>
+<span class="cmd">git clone</span> https://github.com/owner/repo.git
+
+<span class="comment"># 3. Create a new branch for your changes</span>
+<span class="cmd">git checkout</span> -b fix/my-first-fix
+
+<span class="comment"># 4. See what files you changed</span>
+<span class="cmd">git status</span>
+
+<span class="comment"># 5. Stage your changes</span>
+<span class="cmd">git add</span> .
+
+<span class="comment"># 6. Commit with a message</span>
+<span class="cmd">git commit</span> -m <span class="string">"fix: correct typo in README"</span>
+
+<span class="comment"># 7. Push to GitHub</span>
+<span class="cmd">git push</span> origin fix/my-first-fix
+        </div>
+        <div class="callout">
+          <strong>Tip on commit messages:</strong> Use the format <code style="font-family:var(--font-mono);font-size:12px">type: short description</code>. Types: <code style="font-family:var(--font-mono);font-size:12px">fix</code>, <code style="font-family:var(--font-mono);font-size:12px">feat</code>, <code style="font-family:var(--font-mono);font-size:12px">docs</code>, <code style="font-family:var(--font-mono);font-size:12px">chore</code>. Good commit messages make maintainers take you seriously.
+        </div>
+        <div class="module-nav">
+          <button class="btn-secondary" onclick="showModule('os-basics')" style="padding:8px 20px;font-size:14px">← Back</button>
+          <button class="btn-primary" onclick="showModule('github-basics')">Next: GitHub Essentials →</button>
+        </div>
+      </div>
+
+      <!-- Module: GitHub Basics -->
+      <div class="learn-module" id="module-github-basics">
+        <span class="module-tag tag-github">GitHub</span>
+        <h2>GitHub Essentials</h2>
+        <p>GitHub is where open source lives. It's a platform built on top of Git that adds a web interface, issue tracking, pull requests, and community features. Understanding its key concepts unlocks the entire open source world.</p>
+        <h3>Key GitHub concepts</h3>
+        <ul class="steps-list">
+          <li><span class="step-num">🍴</span><div><strong>Fork</strong> — A personal copy of someone else's repository on your GitHub account. You fork first, then make changes, then propose them back. You can't break the original.</div></li>
+          <li><span class="step-num">🔀</span><div><strong>Pull Request (PR)</strong> — Your proposal to merge your changes into the main project. This is where code review happens. Maintainers review, comment, and either merge or request changes.</div></li>
+          <li><span class="step-num">🏷</span><div><strong>Issues</strong> — Bug reports and feature requests. Look for issues labeled <code style="background:rgba(16,185,129,0.2);padding:1px 6px;border-radius:4px;font-size:12px;color:var(--green2)">good first issue</code> — they're chosen specifically for newcomers.</div></li>
+          <li><span class="step-num">⬆️</span><div><strong>Upstream</strong> — The original repository you forked from. You'll periodically sync your fork with upstream to stay current.</div></li>
+          <li><span class="step-num">📋</span><div><strong>CONTRIBUTING.md</strong> — Most projects have this file. It explains exactly how they want contributions. Always read it before opening a PR.</div></li>
+        </ul>
+        <h3>Reading a GitHub profile like a recruiter</h3>
+        <div class="callout purple">
+          Every merged PR you make adds to your contribution graph. Recruiters look at this. A few well-chosen open source contributions are worth more than 10 personal projects — because they show you can work with others on real codebases.
+        </div>
+        <div class="module-nav">
+          <button class="btn-secondary" onclick="showModule('git-basics')" style="padding:8px 20px;font-size:14px">← Back</button>
+          <button class="btn-primary" onclick="showModule('contribution-flow')">Next: Fork → PR Workflow →</button>
+        </div>
+      </div>
+
+      <!-- Module: Contribution Flow -->
+      <div class="learn-module" id="module-contribution-flow">
+        <span class="module-tag tag-workflow">Workflow</span>
+        <h2>Fork → PR Workflow</h2>
+        <p>This is the complete workflow you'll follow for every contribution. Once you do it once, it becomes muscle memory.</p>
+
+        <div class="progress-track">
+          <div class="track-step">
+            <div class="track-node done" style="position:relative">1<span class="track-label">Fork</span></div>
+          </div>
+          <div class="track-line"></div>
+          <div class="track-step">
+            <div class="track-node done" style="position:relative">2<span class="track-label">Clone</span></div>
+          </div>
+          <div class="track-line"></div>
+          <div class="track-step">
+            <div class="track-node done" style="position:relative">3<span class="track-label">Branch</span></div>
+          </div>
+          <div class="track-line"></div>
+          <div class="track-step">
+            <div class="track-node current" style="position:relative">4<span class="track-label">Code</span></div>
+          </div>
+          <div class="track-line"></div>
+          <div class="track-step">
+            <div class="track-node" style="position:relative">5<span class="track-label">Commit</span></div>
+          </div>
+          <div class="track-line"></div>
+          <div class="track-step">
+            <div class="track-node" style="position:relative">6<span class="track-label">Push</span></div>
+          </div>
+          <div class="track-line"></div>
+          <div class="track-step">
+            <div class="track-node" style="position:relative">7<span class="track-label">PR</span></div>
+          </div>
+        </div>
+
+        <ul class="steps-list" style="margin-top:28px">
+          <li><span class="step-num">1</span><div><strong>Fork the repository</strong> — Click "Fork" on GitHub. This creates your personal copy at <code style="font-family:var(--font-mono);font-size:12px">github.com/YOU/repo</code>.</div></li>
+          <li><span class="step-num">2</span><div><strong>Clone your fork</strong> — <code style="font-family:var(--font-mono);font-size:12px;background:var(--bg3);padding:1px 5px;border-radius:4px">git clone https://github.com/YOU/repo.git</code> — downloads it to your computer.</div></li>
+          <li><span class="step-num">3</span><div><strong>Create a branch</strong> — Never work on <code style="font-family:var(--font-mono);font-size:12px">main</code>. <code style="font-family:var(--font-mono);font-size:12px;background:var(--bg3);padding:1px 5px;border-radius:4px">git checkout -b fix/issue-name</code>.</div></li>
+          <li><span class="step-num">4</span><div><strong>Make your changes</strong> — Edit files, fix the bug, add the feature, improve the docs.</div></li>
+          <li><span class="step-num">5</span><div><strong>Commit with a clear message</strong> — <code style="font-family:var(--font-mono);font-size:12px;background:var(--bg3);padding:1px 5px;border-radius:4px">git commit -m "fix: describe what you did"</code></div></li>
+          <li><span class="step-num">6</span><div><strong>Push to your fork</strong> — <code style="font-family:var(--font-mono);font-size:12px;background:var(--bg3);padding:1px 5px;border-radius:4px">git push origin fix/issue-name</code></div></li>
+          <li><span class="step-num">7</span><div><strong>Open a Pull Request</strong> — GitHub will show a banner to create a PR. Write a clear description explaining what you changed and why.</div></li>
+        </ul>
+        <div class="callout green">
+          <strong>PR description template:</strong> "Fixes #[issue number]. [Explain what you changed]. [Explain why this is the right fix]. [Any screenshots if UI change]." A good description = faster review = faster merge.
+        </div>
+        <div class="module-nav">
+          <button class="btn-secondary" onclick="showModule('github-basics')" style="padding:8px 20px;font-size:14px">← Back</button>
+          <button class="btn-primary" onclick="showModule('faq')">Next: FAQs →</button>
+        </div>
+      </div>
+
+      <!-- Module: FAQ -->
+      <div class="learn-module" id="module-faq">
+        <span class="module-tag tag-faq">FAQ</span>
+        <h2>Beginner FAQs</h2>
+        <p>Real questions from real beginners. Click each to expand.</p>
+
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">My PR got rejected. What do I do?</div>
+          <div class="faq-a">Getting a PR rejected or closed is completely normal — even for experienced developers. Read the feedback carefully. If the maintainer says it's out of scope, pick a different issue. If they request changes, implement them and push to the same branch. Don't take it personally — maintainers are busy and terse feedback doesn't mean your work is bad.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">What if I introduce a bug? Will I break the project?</div>
+          <div class="faq-a">No. You're working on your fork, and your changes only go into the main project after a maintainer reviews and approves them. They literally cannot let a bad change through without choosing to. That's the whole point of the PR system — it's a safety net.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">How do I find a "good first issue" on GitHub?</div>
+          <div class="faq-a">Go to any GitHub repo → click "Issues" → use the Labels dropdown → select "good first issue". You can also search GitHub with: <code style="font-family:var(--font-mono);font-size:12px;background:var(--bg3);padding:1px 5px;border-radius:4px">is:issue is:open label:"good first issue" language:python</code>. Sites like goodfirstissue.dev and up-for-grabs.net also aggregate these.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">Should I ask before working on an issue?</div>
+          <div class="faq-a">Yes, for most issues — especially ones that have been open for a while. Comment "I'd like to work on this, can I be assigned?" This prevents multiple people working on the same thing and shows respect for the community process. For tiny fixes (typos, broken links), you can usually just submit the PR directly.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">How do I sync my fork after the main repo is updated?</div>
+          <div class="faq-a">Add the original repo as a remote called "upstream":<br><br><code style="font-family:var(--font-mono);font-size:12px;background:var(--bg3);padding:3px 8px;border-radius:4px;display:inline-block;margin-top:4px">git remote add upstream https://github.com/ORIGINAL/repo.git</code><br><code style="font-family:var(--font-mono);font-size:12px;background:var(--bg3);padding:3px 8px;border-radius:4px;display:inline-block;margin-top:4px">git fetch upstream</code><br><code style="font-family:var(--font-mono);font-size:12px;background:var(--bg3);padding:3px 8px;border-radius:4px;display:inline-block;margin-top:4px">git merge upstream/main</code><br><br>Or use GitHub's "Sync fork" button on your fork's page.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">I'm not a programmer. Can I still contribute?</div>
+          <div class="faq-a">Absolutely. Open source needs: technical writers (docs), UX designers (interface feedback), translators (i18n), community managers (Discord/forums), and issue triagers. Many major projects specifically recruit non-coders. Check a project's CONTRIBUTING.md for how to get involved without code.</div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+          <div class="faq-q">How long does it take to get a PR merged?</div>
+          <div class="faq-a">Anywhere from 2 hours to 6 months. It depends on the project's activity and your PR's scope. Small, well-scoped PRs in active projects merge quickly. Larger features in quieter projects can wait weeks. Don't be discouraged — send a polite follow-up after 2 weeks if you haven't heard back.</div>
+        </div>
+        <div class="module-nav">
+          <button class="btn-secondary" onclick="showModule('contribution-flow')" style="padding:8px 20px;font-size:14px">← Back</button>
+          <button class="btn-primary" onclick="showPage('projects')">Find a Project to Contribute →</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ======================== STORIES PAGE ======================== -->
+<div class="page" id="page-stories">
+  <div class="page-header">
+    <span class="section-tag">Community</span>
+    <h1 class="section-title">Real beginner stories</h1>
+    <p class="section-sub">These aren't success porn. They're honest accounts of confusion, rejection, and eventual breakthroughs from people exactly like you.</p>
+  </div>
+  <div class="stories-grid" id="storiesGrid"></div>
+</div>
+
+<!-- STORY MODAL -->
+<div class="story-modal-overlay" id="storyModal" onclick="closeStoryModal(event)">
+  <div class="story-modal">
+    <button class="modal-close" onclick="closeStoryModal()">✕</button>
+    <div id="storyModalContent"></div>
+  </div>
+</div>
+
+<!-- ======================== ROADMAP PAGE ======================== -->
+<div class="page" id="page-roadmap">
+  <div class="roadmap-container">
+    <span class="section-tag">Your Path</span>
+    <h1 class="section-title">Contribution Roadmap</h1>
+    <p class="section-sub" style="margin-bottom:32px">Five phases from absolute beginner to active contributor. Click each phase to expand it, then check off tasks as you complete them.</p>
+    <div id="roadmapPhases"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px">
+    🌱 <strong>Open Source Starter Hub</strong> — Built for beginners, by builders.
+  </p>
+  <p>Open source on GitHub · Made with ❤️ for the hacker community</p>
+</footer>
+
+<script>
+// ===== NAVIGATION =====
+const pages = ['home','projects','learn','stories','roadmap'];
+const navLinks = document.querySelectorAll('.nav-link');
+const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+function showPage(page) {
+  pages.forEach(p => {
+    document.getElementById('page-' + p).classList.remove('active');
+  });
+  document.getElementById('page-' + page).classList.add('active');
+
+  navLinks.forEach((l,i) => l.classList.toggle('active', pages[i] === page));
+  mobileLinks.forEach((l,i) => l.classList.toggle('active', pages[i] === page));
+
+  document.getElementById('page-' + page).classList.add('fade-in');
+  setTimeout(() => document.getElementById('page-' + page).classList.remove('fade-in'), 400);
+  window.scrollTo(0,0);
+
+  if(page === 'projects') renderProjects();
+  if(page === 'stories') renderStories();
+  if(page === 'roadmap') renderRoadmap();
+}
+
+function toggleMobileNav() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+// ===== LEARN PAGE =====
+function showModule(id) {
+  document.querySelectorAll('.learn-module').forEach(m => m.classList.remove('active'));
+  document.getElementById('module-' + id).classList.add('active');
+  document.querySelectorAll('.sidebar-link').forEach(l => {
+    l.classList.toggle('active', l.getAttribute('onclick').includes(id));
+  });
+  document.querySelector('.learn-content').scrollTop = 0;
+}
+
+function toggleFaq(el) { el.classList.toggle('open'); }
+
+function copyCode(btn) {
+  const block = btn.parentElement;
+  const text = block.innerText.replace('Copy','').replace('Copied!','').trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+
+// ===== PROJECTS DATA =====
+const projects = [
+  { name:'freeCodeCamp', org:'freecodecamp', lang:'JavaScript', stars:'394k', forks:'36k', desc:'Open-source codebase and curriculum. Learn to code for free. Thousands of beginner-labeled issues.', topics:['education','web','curriculum'], difficulty:'Beginner', goodFirstIssues:200, url:'https://github.com/freeCodeCamp/freeCodeCamp' },
+  { name:'public-apis', org:'public-apis', lang:'Python', stars:'306k', forks:'33k', desc:'A collective list of free APIs for use in software and web development. Easy to contribute: add APIs, fix links.', topics:['api','list','web'], difficulty:'Beginner', goodFirstIssues:12, url:'https://github.com/public-apis/public-apis' },
+  { name:'30-seconds-of-code', org:'Chalarangelo', lang:'TypeScript', stars:'120k', forks:'12k', desc:'Short code snippets for all your development needs. Adding a snippet is a real, impactful contribution.', topics:['snippets','algorithms','javascript'], difficulty:'Beginner', goodFirstIssues:8, url:'https://github.com/Chalarangelo/30-seconds-of-code' },
+  { name:'TheAlgorithms/Java', org:'TheAlgorithms', lang:'Java', stars:'58k', forks:'18k', desc:'All algorithms implemented in Java. Implement or improve algorithms. Perfect first contribution.', topics:['algorithms','data-structures','computer-science'], difficulty:'Beginner', goodFirstIssues:30, url:'https://github.com/TheAlgorithms/Java' },
+  { name:'TheAlgorithms/Python', org:'TheAlgorithms', lang:'Python', stars:'193k', forks:'46k', desc:'All algorithms in Python. Structured, well-documented, and welcoming to first-time contributors.', topics:['algorithms','machine-learning','math'], difficulty:'Beginner', goodFirstIssues:40, url:'https://github.com/TheAlgorithms/Python' },
+  { name:'scikit-learn', org:'scikit-learn', lang:'Python', stars:'59k', forks:'25k', desc:'Machine learning in Python. Excellent documentation culture and labeled "Easy" issues for beginners.', topics:['machine-learning','data-science','scipy'], difficulty:'Intermediate', goodFirstIssues:20, url:'https://github.com/scikit-learn/scikit-learn' },
+  { name:'react', org:'facebook', lang:'JavaScript', stars:'228k', forks:'47k', desc:"React's GitHub is great for learning. Look for documentation PRs and test improvements as a beginner.", topics:['ui','frontend','library'], difficulty:'Intermediate', goodFirstIssues:5, url:'https://github.com/facebook/react' },
+  { name:'vue', org:'vuejs', lang:'JavaScript', stars:'207k', forks:'34k', desc:'The progressive JavaScript framework. Great community, good first issue labels, friendly code review process.', topics:['framework','frontend','ui'], difficulty:'Intermediate', goodFirstIssues:10, url:'https://github.com/vuejs/vue' },
+  { name:'awesome', org:'sindresorhus', lang:'Docs', stars:'323k', forks:'27k', desc:'A curated list of awesome lists. Add a resource to any awesome list — the easiest open source contribution.', topics:['list','resources','curated'], difficulty:'Beginner', goodFirstIssues:15, url:'https://github.com/sindresorhus/awesome' },
+  { name:'first-contributions', org:'firstcontributions', lang:'Docs', stars:'44k', forks:'87k', desc:'Practice making your first contribution. A repo designed specifically to help beginners make their first PR.', topics:['tutorial','practice','beginner'], difficulty:'Beginner', goodFirstIssues:999, url:'https://github.com/firstcontributions/first-contributions' },
+  { name:'express', org:'expressjs', lang:'JavaScript', stars:'64k', forks:'14k', desc:'Fast, unopinionated, minimalist web framework for Node.js. Great docs PRs and test improvements for beginners.', topics:['nodejs','backend','web'], difficulty:'Intermediate', goodFirstIssues:12, url:'https://github.com/expressjs/express' },
+  { name:'ansible', org:'ansible', lang:'Python', stars:'62k', forks:'37k', desc:'Simple, powerful IT automation. Good docs contributions and module improvements labeled for newcomers.', topics:['devops','automation','infrastructure'], difficulty:'Intermediate', goodFirstIssues:18, url:'https://github.com/ansible/ansible' },
+  { name:'kubernetes', org:'kubernetes', lang:'Go', stars:'110k', forks:'39k', desc:'Container orchestration at scale. Start with documentation and test contributions via the good-first-issue label.', topics:['devops','cloud','containers'], difficulty:'Intermediate', goodFirstIssues:25, url:'https://github.com/kubernetes/kubernetes' },
+  { name:'terraform', org:'hashicorp', lang:'Go', stars:'42k', forks:'9k', desc:'Infrastructure as code tool. Provider documentation improvements are great first contributions.', topics:['devops','infrastructure','cloud'], difficulty:'Intermediate', goodFirstIssues:10, url:'https://github.com/hashicorp/terraform' },
+  { name:'ohmyzsh', org:'ohmyzsh', lang:'DevOps', stars:'173k', forks:'26k', desc:'Oh My Zsh is a delightful community-driven framework for managing Zsh configuration. Add a plugin or theme.', topics:['shell','terminal','productivity'], difficulty:'Beginner', goodFirstIssues:20, url:'https://github.com/ohmyzsh/ohmyzsh' },
+  { name:'flask', org:'pallets', lang:'Python', stars:'68k', forks:'16k', desc:'The Python micro framework for building web applications. Small issues, great community, excellent CONTRIBUTING guide.', topics:['web','backend','python'], difficulty:'Intermediate', goodFirstIssues:8, url:'https://github.com/pallets/flask' },
+  { name:'TypeScript', org:'microsoft', lang:'TypeScript', stars:'99k', forks:'12k', desc:"TypeScript's compiler and language. Great for intermediate learners looking to understand type systems deeply.", topics:['compiler','types','javascript'], difficulty:'Intermediate', goodFirstIssues:15, url:'https://github.com/microsoft/TypeScript' },
+  { name:'gatsby', org:'gatsbyjs', lang:'JavaScript', stars:'55k', forks:'10k', desc:'Build blazing fast, modern apps with React. Friendly community, good documentation issues for beginners.', topics:['react','static-site','web'], difficulty:'Beginner', goodFirstIssues:22, url:'https://github.com/gatsbyjs/gatsby' },
+];
+
+let currentFilter = 'all';
+let currentSearch = '';
+
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProjects();
+}
+
+function filterProjects() {
+  currentSearch = document.getElementById('projectSearch').value.toLowerCase();
+  renderProjects();
+}
+
+const langColors = {
+  'JavaScript':'lang-js','Python':'lang-python','Java':'lang-java',
+  'TypeScript':'lang-ts','Go':'lang-go','DevOps':'lang-python','Docs':'lang-ts'
+};
+
+function renderProjects() {
+  const grid = document.getElementById('projectsGrid');
+  const filtered = projects.filter(p => {
+    const matchFilter = currentFilter === 'all' || p.lang === currentFilter ||
+      (currentFilter === 'Docs' && p.lang === 'Docs') ||
+      (currentFilter === 'DevOps' && p.topics.some(t => ['devops','infrastructure','cloud','shell'].includes(t)));
+    const matchSearch = !currentSearch || p.name.toLowerCase().includes(currentSearch) ||
+      p.lang.toLowerCase().includes(currentSearch) ||
+      p.desc.toLowerCase().includes(currentSearch) ||
+      p.topics.some(t => t.includes(currentSearch));
+    return matchFilter && matchSearch;
+  });
+
+  if(!filtered.length) {
+    grid.innerHTML = '<div class="no-results"><h3>No projects found</h3><p>Try a different search term or clear the filter.</p></div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="project-card" onclick="window.open('${p.url}','_blank')">
+      <div class="project-card-top">
+        <div>
+          <div class="project-title">${p.name}</div>
+          <div class="project-org">@${p.org}</div>
+        </div>
+        <span class="difficulty-badge ${p.difficulty === 'Beginner' ? 'diff-beginner' : 'diff-intermediate'}">${p.difficulty}</span>
+      </div>
+      <p class="project-desc">${p.desc}</p>
+      <div class="project-meta">
+        <span class="meta-item"><span class="repo-lang-dot ${langColors[p.lang]||'lang-js'}"></span> ${p.lang}</span>
+        <span class="meta-item">⭐ ${p.stars}</span>
+        <span class="meta-item">🍴 ${p.forks}</span>
+        ${p.goodFirstIssues > 0 ? `<span class="good-first-badge">🏷 ${p.goodFirstIssues > 50 ? '50+' : p.goodFirstIssues} good first issues</span>` : ''}
+      </div>
+      <div class="project-topics">
+        ${p.topics.map(t => `<span class="topic-tag">${t}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== STORIES DATA =====
+const stories = [
+  {
+    id: 1,
+    color: 'blue',
+    author: 'Priya Ramesh',
+    initials: 'PR',
+    av: 'av-blue',
+    role: 'CS Sophomore, IIT Delhi',
+    tag: 'First PR',
+    title: 'I Thought Open Source Was Only For Experts',
+    excerpt: "For two years I bookmarked repos I wanted to contribute to. I never clicked Fork. I was convinced every contributor was a senior engineer with 10 years of experience and I had no place among them.",
+    readTime: '4 min read',
+    full: `<p>For two years I bookmarked repos I wanted to contribute to. I never clicked Fork.</p>
+<p>I was convinced every contributor was a senior engineer with 10 years of experience. The commit histories looked flawless. The issues seemed impossibly complex. I had no place among them.</p>
+<p>The thing that changed it was reading the contributor list of a small React library I used. I clicked on a random username. Their profile said "Computer Science student, 2nd year." I checked their first contribution — it was <strong>fixing a grammar mistake in the README</strong>.</p>
+<p>I literally laughed. Then I closed my laptop and went for a walk because I felt embarrassed — not at them, at myself. Two years of waiting for permission that was always mine to take.</p>
+<p>I found an issue that same night. A typo in a documentation page. I forked the repo, cloned it, found the file, fixed the three-letter typo, pushed it, and opened a PR. My hands were shaking. <em>"What if they think it's stupid?"</em></p>
+<p>The maintainer merged it in 47 minutes and replied: "Thanks! Every fix helps."</p>
+<p>That was 14 months ago. I've since merged 23 PRs across 7 projects. I have a summer internship that came directly from a recruiter seeing my contribution graph. The only thing that held me back for two years was a story I told myself about who was allowed to participate.</p>
+<p><strong>You don't need permission. You never did.</strong></p>`
+  },
+  {
+    id: 2,
+    color: 'orange',
+    author: 'Marcus Obi',
+    initials: 'MO',
+    av: 'av-orange',
+    role: 'Self-taught, Lagos',
+    tag: 'Rejection',
+    title: 'My First Pull Request Was Rejected',
+    excerpt: "I spent three days on my first contribution. I was so proud of the code. It was clean, commented, exactly what the issue asked for. The maintainer closed it without merging. I didn't open GitHub for two weeks.",
+    readTime: '5 min read',
+    full: `<p>I spent three days on my first contribution. Three days. I read the entire codebase, studied the existing patterns, wrote clean, well-commented code, and addressed every line of the issue description.</p>
+<p>The maintainer closed my PR with: <em>"Thanks for the effort, but this goes against our design philosophy."</em></p>
+<p>I didn't open GitHub for two weeks. I told myself open source was cliquey, unwelcoming, a club for insiders. I was angry. I felt like I'd wasted my time.</p>
+<p>What I didn't do was read the CONTRIBUTING.md file that had been linked in the repo's README. It explicitly said: <strong>"For large changes, open an issue to discuss first."</strong></p>
+<p>I hadn't done that. I'd spent three days building something without first confirming anyone wanted it. In any job, that's a mistake. In open source, where maintainers are volunteers, it's a waste of everyone's time.</p>
+<p>I eventually came back. I read CONTRIBUTING.md files before touching any code. I ask "can I work on this?" before writing a single line. I've had 11 PRs merged since that first rejection. Two were featured in the project's changelog.</p>
+<p><strong>The rejection wasn't about my code. It was about process. Learn the process and the code takes care of itself.</strong></p>`
+  },
+  {
+    id: 3,
+    color: 'green',
+    author: 'Yuki Tanaka',
+    initials: 'YT',
+    av: 'av-green',
+    role: 'Computer Science, Osaka University',
+    tag: 'Getting Started',
+    title: "I Didn't Know Where To Start",
+    excerpt: "I Googled 'how to contribute to open source' and got 94 different tutorials, all recommending different things. Some said fix bugs. Others said start with docs. One said I needed to master Git first. I closed all 94 tabs.",
+    readTime: '4 min read',
+    full: `<p>I Googled "how to contribute to open source" and got 94 different tutorials, all recommending different things. Some said fix bugs. Others said start with docs. One said I needed to master Git first. Another said learning Git shouldn't block me. I closed all 94 tabs and went to bed.</p>
+<p>The actual answer, which I discovered much later: <strong>start with what you use.</strong></p>
+<p>I used a CLI tool called <code>fx</code> for exploring JSON. I hit a bug. I opened an issue with a detailed reproduction case — not a fix, just a description of the problem. The maintainer responded in six hours: "Great repro, would you like to try fixing it?"</p>
+<p>I had never read that project's codebase before. But I understood what the tool was supposed to do, which made reading the code much easier. I fixed it. It took me four hours. My PR was merged the next morning.</p>
+<p>The lesson: you don't need a strategy. You need a project you actually care about. Use things. Break things. Report things. Fix things.</p>
+<p><em>Start with what already lives in your browser's bookmarks, your terminal's history, your phone's home screen.</em></p>
+<p><strong>The best first contribution is to a project whose absence would make your life worse.</strong></p>`
+  },
+  {
+    id: 4,
+    color: 'purple',
+    author: 'Fatima Al-Rashidi',
+    initials: 'FA',
+    av: 'av-purple',
+    role: 'Bootcamp Graduate, Dubai',
+    tag: 'Non-coder',
+    title: 'I Contributed Without Writing a Single Line of Code',
+    excerpt: "I finished my bootcamp and everyone was talking about open source contributions for resumes. But I was slow at coding and terrified of being judged. I found a different path that led to my first job offer.",
+    readTime: '4 min read',
+    full: `<p>I finished my bootcamp and everyone was talking about open source contributions for your resume. My classmates were diving into React repos and JavaScript frameworks. I was slower at coding and terrified of writing something embarrassing in public.</p>
+<p>I found an Arabic translation project for documentation. The maintainers needed native Arabic speakers to review translations and catch errors that non-native speakers missed. I spent three evenings reviewing a 40-page technical guide. I left comments, suggested natural phrasing, flagged cultural context issues.</p>
+<p>The maintainer was so grateful he asked if I could help with the whole project. Over two months I reviewed five full documentation sets. My name went into the CONTRIBUTORS file. I had a GitHub profile with real activity.</p>
+<p>At my job interview, the interviewer — who spoke Arabic — recognized the project. He said: <em>"The documentation quality on this project improved so much last year. Were you part of that?"</em></p>
+<p>I got the offer three days later.</p>
+<p><strong>Contribution is not a synonym for code. It's a synonym for making something better than you found it.</strong></p>`
+  },
+  {
+    id: 5,
+    color: 'pink',
+    author: 'Arjun Kumar',
+    initials: 'AK',
+    av: 'av-green',
+    role: 'Self-taught Developer, Pune',
+    tag: 'Git Confusion',
+    title: 'Git Completely Broke My Brain (Twice)',
+    excerpt: "I destroyed my local copy of a repo within 15 minutes of cloning it. I accidentally committed to main, pushed garbage to my fork, and somehow created 3 extra branches I didn't understand. I nearly quit.",
+    readTime: '5 min read',
+    full: `<p>I destroyed my local copy of a repo within 15 minutes of cloning it. I'm not exaggerating. I had accidentally committed to main, pushed garbage to my fork, and somehow created three extra branches I didn't understand. The git log looked like abstract art.</p>
+<p>I deleted everything, re-cloned, and immediately did the same thing again.</p>
+<p>Here's what nobody tells you: <strong>Git is confusing on purpose, because version control is a complex problem.</strong> The confusion you feel is legitimate. It's not a sign you're bad at this.</p>
+<p>What actually helped me wasn't another tutorial. It was this: I made a throwaway repo called "test-sandbox" and I just did things to it. I committed nonsense. I created branches and deleted them. I merged and rebased for no reason. I ran every command I'd seen in tutorials without caring about the output.</p>
+<p>After two days of playing, the model clicked. Not because I'd memorized commands — because I understood what Git was actually doing. It's a graph of commits. Branches are just pointers. Push copies commits to another repo. That's it.</p>
+<p><em>You cannot break open source by using Git wrong. Your fork is yours. The original is untouched.</em></p>
+<p><strong>Play. Break things. Learn from breakage. Then go contribute for real.</strong></p>`
+  },
+  {
+    id: 6,
+    color: 'blue',
+    author: 'Chioma Eze',
+    initials: 'CE',
+    av: 'av-purple',
+    role: 'Final Year Student, UNILAG',
+    tag: 'Community',
+    title: 'The Code Review That Changed How I Write Code',
+    excerpt: "My PR sat for 18 days. When the review came, it had 14 comments. I read the first three and considered closing the PR myself. The rest of the comments changed how I code to this day.",
+    readTime: '5 min read',
+    full: `<p>My PR sat for 18 days. I refreshed the page daily. When the review finally came, it had 14 comments.</p>
+<p>I read the first three and considered closing the PR myself. The reviewer was pointing out that I was mutating state directly, that my variable names were misleading, and that I had a logic error in an edge case I hadn't considered. 14 times over.</p>
+<p>I almost typed "thanks, I'll pass on this one" and closed it.</p>
+<p>Instead, I re-read every comment more slowly. I Googled every concept I didn't understand. I implemented every suggestion. It took me three days of evenings.</p>
+<p>The reviewer's final response: <em>"This is exactly what the PR needed. Great turnaround. Merging."</em></p>
+<p>Those 14 comments taught me more about writing clean, production-quality code than my entire final year of university. I learned about immutability. I learned about edge case thinking. I learned that naming variables well is not optional — it's professionalism.</p>
+<p><strong>A thorough code review is not an attack. It's a senior engineer teaching you for free, because they believe your work is worth improving.</strong></p>
+<p>Now I actively look for projects with thorough reviewers. The harder the review, the better the school.</p>`
+  },
+  {
+    id: 7,
+    color: 'green',
+    author: 'Dev Patel',
+    initials: 'DP',
+    av: 'av-blue',
+    role: 'CS Student, VIT Vellore',
+    tag: 'Hacktoberfest',
+    title: 'Hacktoberfest Got Me Started. The Community Made Me Stay.',
+    excerpt: "I signed up for Hacktoberfest purely for the t-shirt. I made four low-effort PRs on spam repos and forgot about it. Three months later I went back — not for prizes, but because I missed the feeling.",
+    readTime: '4 min read',
+    full: `<p>I signed up for Hacktoberfest purely for the t-shirt. I'll be honest. I found spam repos that existed specifically to collect Hacktoberfest PRs, made four zero-effort contributions, and forgot about it.</p>
+<p>No t-shirt arrived. Apparently those repos were flagged as spam and the PRs didn't count. I was briefly annoyed, then forgot entirely.</p>
+<p>Three months later, bored, I found myself looking at GitHub again. I found a small open source project — a command-line utility for organizing files — that had an issue saying "add Windows path support." I used Windows. I cared about this.</p>
+<p>I spent a weekend on it. The fix was about 40 lines of code. My PR got two rounds of review, some helpful suggestions about cross-platform path handling I'd never considered, and was merged on a Sunday afternoon.</p>
+<p>The maintainer also added me to their Discord. I've been in there for eight months. I've helped three other beginners debug their first PRs. I've become the person who answers "how do I sync my fork?" questions.</p>
+<p><em>Hacktoberfest was a cynical starting point. The community became a genuine reason to show up.</em></p>
+<p><strong>Find a project whose community you'd want to hang out in. The code becomes secondary.</strong></p>`
+  },
+  {
+    id: 8,
+    color: 'orange',
+    author: 'Sara Mwangi',
+    initials: 'SM',
+    av: 'av-orange',
+    role: 'Bootcamp Graduate, Nairobi',
+    tag: 'Imposter Syndrome',
+    title: 'I Spent Six Months Watching, Then One Day I Just Started',
+    excerpt: "For six months I read every thread, every issue, every PR on a project I loved. I knew the codebase better than most contributors. I still couldn't bring myself to actually participate.",
+    readTime: '4 min read',
+    full: `<p>For six months, I was a ghost in an open source project I loved — a Python library for data visualization. I read every new issue within hours of it being opened. I'd read the PR threads and silently think "I know how to fix that" while watching someone else do it.</p>
+<p>I knew the codebase well. I'd read most of it. But I could not bring myself to participate. Every time I started writing a comment on an issue, I'd think: <em>Who am I to have an opinion on this?</em> And I'd close the tab.</p>
+<p>What broke the spell was something small and embarrassing: a maintainer replied to a wrong answer with a polite correction, and I thought "I knew that was wrong." I had sat there watching someone get gently corrected for something I could have prevented.</p>
+<p>I opened the next issue within the hour and left a comment with a suggested approach. The maintainer replied: "Yes, exactly this. Do you want to implement it?"</p>
+<p>I had been a ghost contributor for six months, doing all the reading and none of the credit. All that knowledge, no output. The community didn't know I existed until I showed up.</p>
+<p><strong>Knowing things in silence doesn't move the project forward. Say the thing you're thinking. Most of the time, it's right. When it's not, someone will explain why. Either way, you learn.</strong></p>`
+  }
+];
+
+function renderStories() {
+  const grid = document.getElementById('storiesGrid');
+  if(grid.dataset.rendered) return;
+  grid.dataset.rendered = '1';
+  grid.innerHTML = stories.map(s => `
+    <div class="story-card ${s.color}" onclick="openStory(${s.id})">
+      <div class="story-meta">
+        <div class="story-author-info">
+          <div class="avatar ${s.av}">${s.initials}</div>
+          <div>
+            <div class="story-author-name">${s.author}</div>
+            <div class="story-author-meta">${s.role}</div>
+          </div>
+        </div>
+        <span class="story-tag">${s.tag}</span>
+      </div>
+      <h2 class="story-title">${s.title}</h2>
+      <p class="story-excerpt">${s.excerpt}</p>
+      <div class="story-footer">
+        <span>${s.readTime}</span>
+        <span class="story-read-more">Read story →</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openStory(id) {
+  const story = stories.find(s => s.id === id);
+  const modal = document.getElementById('storyModal');
+  const content = document.getElementById('storyModalContent');
+  content.innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+      <div class="avatar ${story.av}" style="width:44px;height:44px;font-size:15px">${story.initials}</div>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">${story.author}</div>
+        <div style="font-size:12px;color:var(--text3)">${story.role} · ${story.readTime}</div>
+      </div>
+    </div>
+    <h2 class="modal-title">${story.title}</h2>
+    <div class="modal-body">${story.full}</div>
+  `;
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeStoryModal(event) {
+  if(!event || event.target === document.getElementById('storyModal') || event.currentTarget.classList.contains('modal-close')) {
+    document.getElementById('storyModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+// ===== ROADMAP DATA =====
+const roadmapData = [
+  {
+    phase: 1,
+    icon: '🌱',
+    iconClass: 'phase-icon-1',
+    title: 'Phase 1: Setup & Foundations',
+    sub: 'Install tools, create accounts, understand the basics',
+    tasks: [
+      'Create a GitHub account at github.com',
+      'Install Git on your computer (git-scm.com)',
+      'Configure Git with your name and email',
+      'Complete the Learn module: "What is Open Source?"',
+      'Complete the Learn module: "Git Fundamentals"',
+      'Complete the Learn module: "GitHub Essentials"',
+    ],
+    resources: [
+      { label: 'Download Git', url: 'https://git-scm.com' },
+      { label: 'GitHub signup', url: 'https://github.com/join' },
+    ]
+  },
+  {
+    phase: 2,
+    icon: '🔍',
+    iconClass: 'phase-icon-2',
+    title: 'Phase 2: Find Your Project',
+    sub: 'Discover the right repo for your first contribution',
+    tasks: [
+      'Browse the Projects page and pick 3 repos that interest you',
+      'Read each project\'s README completely',
+      'Read each project\'s CONTRIBUTING.md file',
+      'Browse open issues labeled "good first issue"',
+      'Pick one issue and comment asking if you can work on it',
+    ],
+    resources: [
+      { label: 'goodfirstissue.dev', url: 'https://goodfirstissue.dev' },
+      { label: 'up-for-grabs.net', url: 'https://up-for-grabs.net' },
+    ]
+  },
+  {
+    phase: 3,
+    icon: '⚡',
+    iconClass: 'phase-icon-3',
+    title: 'Phase 3: Make Your Contribution',
+    sub: 'Fork, clone, code, and open your first PR',
+    tasks: [
+      'Fork the repository to your GitHub account',
+      'Clone your fork locally (git clone <your-fork-url>)',
+      'Create a new branch (git checkout -b fix/issue-name)',
+      'Make your changes and test them',
+      'Commit with a descriptive message',
+      'Push your branch to your fork',
+      'Open a Pull Request with a clear description',
+    ],
+    resources: [
+      { label: 'Complete workflow guide', url: '#' },
+      { label: 'PR description template', url: '#' },
+    ]
+  },
+  {
+    phase: 4,
+    icon: '💬',
+    iconClass: 'phase-icon-4',
+    title: 'Phase 4: Handle Review',
+    sub: 'Respond to feedback and get your PR merged',
+    tasks: [
+      'Read all reviewer comments carefully and fully',
+      'Ask for clarification on anything you don\'t understand',
+      'Implement all requested changes on the same branch',
+      'Push the updates (the PR auto-updates)',
+      'Thank the reviewer after merge',
+      'Add the repo and issue to your resume/portfolio',
+    ],
+    resources: [
+      { label: 'How to respond to code review', url: '#' },
+    ]
+  },
+  {
+    phase: 5,
+    icon: '🚀',
+    iconClass: 'phase-icon-5',
+    title: 'Phase 5: Become a Regular',
+    sub: 'Go from one-time contributor to community member',
+    tasks: [
+      'Help answer beginner questions in the project\'s issues',
+      'Make a second contribution to the same project',
+      'Participate in Hacktoberfest or GSoC if eligible',
+      'Contribute to a second project in a different language',
+      'Write about your experience (blog, LinkedIn, Twitter)',
+      'Help someone else make their first contribution',
+    ],
+    resources: [
+      { label: 'GSoC info', url: 'https://summerofcode.withgoogle.com' },
+      { label: 'Hacktoberfest', url: 'https://hacktoberfest.com' },
+    ]
+  }
+];
+
+function renderRoadmap() {
+  const container = document.getElementById('roadmapPhases');
+  if(container.dataset.rendered) return;
+  container.dataset.rendered = '1';
+  container.innerHTML = roadmapData.map((phase, i) => `
+    <div class="roadmap-phase ${i === 0 ? 'open' : ''}" id="phase-${phase.phase}">
+      <div class="roadmap-phase-header" onclick="togglePhase(${phase.phase})">
+        <div class="phase-icon ${phase.iconClass}">${phase.icon}</div>
+        <div>
+          <div class="phase-title">${phase.title}</div>
+          <div class="phase-sub">${phase.sub}</div>
+        </div>
+        <span class="phase-toggle">+</span>
+      </div>
+      <div class="roadmap-phase-body">
+        <ul class="phase-tasks">
+          ${phase.tasks.map(t => `
+            <li class="phase-task" onclick="toggleTask(this)">
+              <span class="task-check">✓</span>
+              <span>${t}</span>
+            </li>
+          `).join('')}
+        </ul>
+        <div class="phase-resources">
+          <h4>Resources</h4>
+          ${phase.resources.map(r => `<a class="resource-link" href="${r.url}" target="_blank">↗ ${r.label}</a>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function togglePhase(id) {
+  document.getElementById('phase-' + id).classList.toggle('open');
+}
+
+function toggleTask(el) {
+  el.classList.toggle('done');
+}
+
+// ===== INIT =====
+renderProjects();
+</script>
+</body>
+</html>
